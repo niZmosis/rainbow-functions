@@ -1,0 +1,359 @@
+{
+  "name": "rainbow-functions",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "1.0.0",
+  "publisher": "niZmosis",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/niZmosis/rainbow-functions.git"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Visualization",
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "icon": "images/logo.png",
+  "galleryBanner": {
+    "color": "#6a2bc9",
+    "theme": "dark"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "rainbowFunctions.toggle",
+        "title": "%command.toggle.title%",
+        "icon": "images/icon.svg"
+      },
+      {
+        "command": "rainbowFunctions.resetColors",
+        "title": "%command.resetColors.title%"
+      },
+      {
+        "command": "rainbowFunctions.importColors",
+        "title": "%command.importColors.title%"
+      },
+      {
+        "command": "rainbowFunctions.reorderColors",
+        "title": "%command.reorderColors.title%"
+      },
+      {
+        "command": "rainbowFunctions.resetBorderStyles",
+        "title": "%command.resetBorderStyles.title%"
+      },
+      {
+        "command": "rainbowFunctions.reorderBorderStyles",
+        "title": "%command.reorderBorderStyles.title%"
+      },
+      {
+        "command": "rainbowFunctions.factoryReset",
+        "title": "%command.factoryReset.title%"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "rainbowFunctions.toggle",
+          "group": "navigation"
+        },
+        {
+          "command": "rainbowFunctions.resetColors",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rainbowFunctions.importColors",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rainbowFunctions.reorderColors",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rainbowFunctions.resetBorderStyles",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rainbowFunctions.reorderBorderStyles",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rainbowFunctions.factoryReset",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "rainbowFunctions.toggle",
+          "when": "config.rainbowFunctions.showEditorButton && editorLangId =~ /(javascript|typescript|javascriptreact|typescriptreact|json|jsonc|vue|svelte|astro)/",
+          "group": "navigation"
+        }
+      ],
+      "settings/item/context": [
+        {
+          "command": "rainbowFunctions.resetColors",
+          "when": "settingId == rainbowFunctions.colors",
+          "group": "inline"
+        },
+        {
+          "command": "rainbowFunctions.importColors",
+          "when": "settingId == rainbowFunctions.colors",
+          "group": "inline@1"
+        },
+        {
+          "command": "rainbowFunctions.reorderColors",
+          "when": "settingId == rainbowFunctions.colors",
+          "group": "inline@2"
+        },
+        {
+          "command": "rainbowFunctions.resetBorderStyles",
+          "when": "settingId == rainbowFunctions.borderStyles",
+          "group": "inline"
+        },
+        {
+          "command": "rainbowFunctions.reorderBorderStyles",
+          "when": "settingId == rainbowFunctions.borderStyles",
+          "group": "inline@1"
+        },
+        {
+          "command": "rainbowFunctions.factoryReset",
+          "group": "inline@9"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "%config.general.title%",
+        "type": "object",
+        "properties": {
+          "rainbowFunctions.enable": {
+            "type": "boolean",
+            "default": true,
+            "description": "%setting.enable.description%",
+            "order": 10
+          },
+          "rainbowFunctions.showEditorButton": {
+            "type": "boolean",
+            "default": true,
+            "description": "%setting.showEditorButton.description%",
+            "order": 15
+          },
+          "rainbowFunctions.highlightSameFile": {
+            "type": "boolean",
+            "default": true,
+            "description": "%setting.highlightSameFile.description%",
+            "order": 20
+          },
+          "rainbowFunctions.requireDefinitionAndCall": {
+            "type": "boolean",
+            "default": true,
+            "description": "%setting.requireDefinition.description%",
+            "order": 30
+          }
+        }
+      },
+      {
+        "title": "%config.performance.title%",
+        "type": "object",
+        "properties": {
+          "rainbowFunctions.highlightApplyDelayMs": {
+            "type": "number",
+            "default": 0,
+            "description": "%setting.highlightApplyDelay.description%",
+            "order": 10
+          },
+          "rainbowFunctions.highlightRemoveDelayMs": {
+            "type": "number",
+            "default": 0,
+            "description": "%setting.highlightRemoveDelay.description%",
+            "order": 20
+          }
+        }
+      },
+      {
+        "title": "%config.cache.title%",
+        "type": "object",
+        "properties": {}
+      },
+      {
+        "title": "%config.highlightFill.title%",
+        "type": "object",
+        "properties": {
+          "rainbowFunctions.highlightOpacity": {
+            "type": "number",
+            "default": 0.1,
+            "description": "%setting.highlightOpacity.description%"
+          }
+        }
+      },
+      {
+        "title": "%config.highlightBorder.title%",
+        "type": "object",
+        "properties": {
+          "rainbowFunctions.highlightBorderOpacity": {
+            "type": "number",
+            "default": 0.6,
+            "description": "%setting.highlightBorderOpacity.description%",
+            "order": 10
+          },
+          "rainbowFunctions.highlightBorderRadius": {
+            "type": "number",
+            "default": 0,
+            "description": "%setting.highlightBorderRadius.description%",
+            "order": 20
+          },
+          "rainbowFunctions.highlightBorderWidth": {
+            "type": "number",
+            "default": 1,
+            "description": "%setting.highlightBorderWidth.description%",
+            "order": 30
+          }
+        }
+      },
+      {
+        "title": "%config.borderTypes.title%",
+        "type": "object",
+        "properties": {
+          "rainbowFunctions.borderStyles": {
+            "type": "array",
+            "markdownDescription": "%setting.borderStyles.markdownDescription%",
+            "items": {
+              "type": "string",
+              "enum": [
+                "solid",
+                "dotted",
+                "dashed",
+                "none"
+              ]
+            },
+            "default": [
+              "solid",
+              "dotted",
+              "dashed"
+            ],
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      {
+        "title": "%config.palette.title%",
+        "type": "object",
+        "properties": {
+          "rainbowFunctions.colors": {
+            "type": "array",
+            "markdownDescription": "%setting.colors.markdownDescription%",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "rgb(255, 85, 85)",
+              "rgb(255, 170, 0)",
+              "rgb(255, 255, 85)",
+              "rgb(0, 255, 85)",
+              "rgb(0, 170, 170)",
+              "rgb(85, 255, 255)",
+              "rgb(85, 170, 255)",
+              "rgb(170, 85, 255)",
+              "rgb(255, 85, 170)",
+              "rgb(170, 170, 170)"
+            ],
+            "maxItems": 100,
+            "uniqueItems": true,
+            "order": 10
+          }
+        }
+      }
+    ],
+    "languages": [
+      {
+        "id": "javascript",
+        "aliases": [
+          "JavaScript",
+          "javascript",
+          "js"
+        ]
+      },
+      {
+        "id": "typescript",
+        "aliases": [
+          "TypeScript",
+          "typescript",
+          "ts"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "pnpm eslint --ext .ts,.tsx,.js,.jsx . --fix",
+    "test": "pnpm run build-tests && node dist/test/src/test/runTest.js",
+    "build-tests": "tsc --project tsconfig.test.json",
+    "watch": "run-p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "watch-tests": "tsc --project tsconfig.test.json --watch --preserveWatchOutput",
+    "check-types": "tsc --noEmit",
+    "compile": "pnpm run check-types && node esbuild.js",
+    "package": "vsce package --no-dependencies",
+    "publish": "vsce publish --no-dependencies",
+    "extract:l10n": "npx @vscode/l10n-dev export --outDir ./l10n ./src"
+  },
+  "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "@types/node": "24.9.1",
+    "@types/vscode": "1.105.0",
+    "@typescript-eslint/eslint-plugin": "8.46.2",
+    "@typescript-eslint/parser": "8.46.2",
+    "@vscode/l10n-dev": "^0.0.35",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "3.6.2",
+    "esbuild": "0.25.11",
+    "eslint": "9.38.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-prettier": "5.5.4",
+    "eslint-plugin-unused-imports": "4.3.0",
+    "mocha": "11.7.4",
+    "npm-run-all": "4.1.5",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@babel/parser": "7.28.5",
+    "@babel/traverse": "7.28.5",
+    "@babel/types": "7.28.5",
+    "@types/babel__traverse": "7.28.0"
+  },
+  "keywords": [
+    "vscode",
+    "extension",
+    "rainbow",
+    "rainbow-highlighting",
+    "rainbow-functions",
+    "function",
+    "linker",
+    "code",
+    "navigation",
+    "symbol-highlighting",
+    "function-highlighting",
+    "highlight",
+    "code-navigation",
+    "code-linking",
+    "function-call",
+    "function-definition",
+    "class",
+    "constructor",
+    "cross-file",
+    "code-decoration",
+    "code-analysis"
+  ],
+  "packageManager": "pnpm@10.19.0+sha512.c9fc7236e92adf5c8af42fd5bf1612df99c2ceb62f27047032f4720b33f8eacdde311865e91c411f2774f618d82f320808ecb51718bfa82c060c4ba7c76a32b8"
+}

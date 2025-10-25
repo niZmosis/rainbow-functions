@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist/test",
+    "module": "CommonJS",
+    "target": "ES2022",
+    "sourceMap": true,
+    "noEmit": false,
+    "types": ["mocha", "node"],
+    "rootDir": ".",
+    "verbatimModuleSyntax": false
+  },
+  "include": ["src/test/**/*.ts"]
+}
